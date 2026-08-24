@@ -1,0 +1,6 @@
+{
+  "name": "Pleroma Flowers London",
+  "description": "Modern luxury floral studio in London with next-generation fresh bouquets, subscriptions, and same-day delivery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@layer base {
+  :root, [data-theme="light"], [data-theme="dark"] {
+    --bg: #000000 !important;
+    --cream: #000000 !important;
+    --bg-surface: rgba(18, 18, 18, 0.45);
+    --bg-card: rgba(255, 255, 255, 0.08);
+    --bg-subtle: rgba(255, 255, 255, 0.06);
+    --bg-glass: rgba(10, 10, 10, 0.65);
+    --glass: rgba(255, 255, 255, 0.08);
+    --glass-hover: rgba(255, 255, 255, 0.16);
+    --glass-border: rgba(255, 255, 255, 0.15);
+    --glass-border-subtle: rgba(255, 255, 255, 0.08);
+
+    --text: #FFFFFF !important;
+    --text-secondary: #E2DFD5 !important;
+    --text-muted: #A5A196 !important;
+    --border: rgba(255, 255, 255, 0.15);
+    --border-subtle: rgba(255, 255, 255, 0.08);
+
+    --accent: #A3B575;
+    --accent-hover: #C2D693;
+    --accent-light: rgba(163, 181, 117, 0.25);
+    --accent-glow: rgba(163, 181, 117, 0.4);
+    --card-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.8);
+    --card-hover-shadow: 0 24px 50px -12px rgba(163, 181, 117, 0.3);
+  }
+
+  html, body, #root {
+    background-color: #000000 !important;
+    background: #000000 !important;
+    color: #FFFFFF !important;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display, .serif {
+    font-family: 'Fraunces', Georgia, serif;
+  }
+
+  .font-modern {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+}
+
+/* Glassmorphism utility classes */
+.glass-card {
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--card-shadow);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+  background: var(--glass-hover);
+  border-color: var(--accent);
+  box-shadow: var(--card-hover-shadow);
+}
+
+.glass-panel {
+  background: var(--bg-surface);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--glass-border);
+}
+
+/* Curved Floating Tablet Header */
+.tablet-header-floating {
+  background: rgba(18, 18, 18, 0.75);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(163, 181, 117, 0.15);
+}
+
+/* Text Gradients */
+.text-gradient-sage {
+  background: linear-gradient(135deg, #FFFFFF 0%, #DDE5C9 50%, #A3B575 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Typing & Scroll Reveal */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(35px) scale(0.97);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Typing cursor animation */
+.typing-cursor::after {
+  content: '|';
+  animation: blink 1s step-start infinite;
+  color: #A3B575;
+  margin-left: 2px;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(0.8deg);
+  }
+}
+
+.animate-float {
+  animation: floatGentle 5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #000;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
